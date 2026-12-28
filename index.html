@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sky Stacker</title>
 <script src="https://play.sinbadstudios.com/playtest/shim.js" data-game="skystacker"></script>
 <script src="https://play.sinbadstudios.com/brand/splash.js"></script>
-<meta name="claude:search" content="Sky Stacker is a portrait one-tap arcade stacking game. A slab slides back and forth over an isometric tower; tap to drop it and any overhang is sliced off and falls away, so the tower gets narrower. Perfect drops score double and build streaks that multiply points and grow the slab back. The sky changes as you climb: clouds, sunset, night, outer space and aurora, with birds, balloons, planes and satellites drifting past. Modes: Power-ups (Slow, Expand, Magnet, Shield and Double items), Classic, Daily Tower (the same seeded tower for everyone each day), Zen (no game over) and Time Attack (60 seconds). Missions pay gems, and a demo store sells gem packs; gems buy slab skins (Candy, Wood, Neon, Glass, Gold) and Revives that continue a run once. Synthesized sound effects.">
+<meta name="claude:search" content="Sky Stacker is a portrait one-tap arcade stacking game. A slab slides back and forth over an isometric tower; tap to drop it and any overhang is sliced off and falls away, so the tower gets narrower. Perfect drops score double and build streaks that multiply points and grow the slab back. The sky changes as you climb: clouds, sunset, night, outer space and aurora, with birds, balloons, planes and satellites drifting past. Modes: Power-ups (Slow, Expand, Magnet, Shield and Double items), Classic, Daily Tower (the same seeded tower for everyone each day), Zen (no game over) and Time Attack (60 seconds). Missions pay gems, and a demo store sells gem packs; gems buy slab skins (Candy, Wood, Neon, Glass, Gold) and Revives that continue a run once. Sky City is an idle city-builder layer: runs earn bricks (floors plus perfect drops) that build and upgrade buildings on a floating island; Cottages, Café and Market earn gems over time even while away (8-hour storage), and Windmill, Watchtower and Observatory give boosts to Power-ups runs. Synthesized sound effects.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -59,6 +59,26 @@ h1 span{background:linear-gradient(#fff3a0,#ffb400);-webkit-background-clip:text
 .pack .tag{position:absolute;top:-.55em;font-size:.65em;background:linear-gradient(#ff8a3d,#e8361c);border-radius:1em;padding:.1em .6em}
 .pack button{font-size:.85em;padding:.35em .9em}
 .sk.pend{box-shadow:inset 0 0 0 .15em #ffd23f}
+#ebrick{color:#ffc58a;font-weight:700}
+.badge{display:inline-block;margin-left:.35em;font-size:.75em;background:linear-gradient(#ffe066,#ffb400);color:#4a2a00;border-radius:1em;padding:0 .45em;text-shadow:none;vertical-align:.1em}
+#city{background:linear-gradient(#3547a1,#5f8fd0 45%,#85d1e0);justify-content:flex-start;gap:.45em;padding-top:2.9em;z-index:6}
+#city h3{margin:0;font-size:1.5em;line-height:1}
+.chead{display:flex;gap:.4em;align-items:center}
+#cityc{width:100%;aspect-ratio:450/300;display:block;margin:-.2em 0}
+.cstore{width:100%;display:flex;align-items:center;gap:.6em;background:rgba(20,10,50,.45);border-radius:.9em;padding:.45em .7em;box-sizing:border-box}
+.cstore .tx{flex:1;font-size:.8em}
+.cstore .bar{margin-top:.3em}
+.cstore button{font-size:.85em;padding:.4em .8em;background:linear-gradient(#6ff0a4,#18b866);box-shadow:0 .28em 0 #0d7a42,inset 0 .12em 0 rgba(255,255,255,.5)}
+.cstore button:disabled,.cc button:disabled{filter:grayscale(1);opacity:.5}
+#clist{width:100%;flex:1;overflow:auto;display:flex;flex-direction:column;gap:.4em;padding:.25em 0}
+.cc{display:flex;align-items:center;gap:.6em;background:rgba(20,10,50,.45);border-radius:.9em;padding:.45em .7em;box-shadow:inset 0 0 0 .08em rgba(255,255,255,.12)}
+.cc .ic{font-size:1.7em}
+.cc .tx{flex:1;font-size:.9em;line-height:1.2}
+.cc .lv{color:#ffd23f;font-size:.8em;letter-spacing:.1em}
+.cc small{display:block;opacity:.8;font-size:.75em}
+.cc button{font-size:.8em;padding:.4em .7em;white-space:nowrap}
+#city .note{font-size:.75em}
+#ctoast{position:absolute;left:50%;top:5.6em;transform:translateX(-50%);background:linear-gradient(#ffe066,#ffb400);color:#4a2a00;font-weight:700;border-radius:1em;padding:.3em .9em;white-space:nowrap;display:none;animation:pop .25s;z-index:7}
 #emis{display:flex;flex-direction:column;gap:.3em;font-size:.85em}
 #emis div{background:rgba(255,210,63,.18);border-radius:.8em;padding:.25em .8em;box-shadow:inset 0 0 0 .08em rgba(255,210,63,.5)}
 #end .btns{display:flex;gap:.7em;margin-top:.6em}
@@ -89,7 +109,7 @@ h1 span{background:linear-gradient(#fff3a0,#ffb400);-webkit-background-clip:text
 <div id="hud"><div id="sc">0</div><div id="fl"></div><div id="fx"></div></div>
 <div class="ov" id="home">
 <h1>Sky<br><span>Stacker</span></h1>
-<div class="bests"><div class="pill" id="bpw"></div><div class="pill" id="bcl"></div><div class="pill" id="bdy"></div><div class="pill" id="bcoin"></div></div>
+<div class="bests"><div class="pill" id="bpw"></div><div class="pill" id="bcl"></div><div class="pill" id="bdy"></div><div class="pill" id="bcoin"></div><div class="pill" id="bbrick"></div></div>
 <div id="modes">
 <div id="legend">
 <div><b>⏳</b>Slow slider</div><div><b>↔️</b>Expand slab</div>
@@ -99,7 +119,7 @@ h1 span{background:linear-gradient(#fff3a0,#ffb400);-webkit-background-clip:text
 <button id="play">▶ Play</button>
 <div class="row"><button id="classic" class="alt">🏛 Classic</button><button id="daily" class="alt">📅 Daily</button></div>
 <div class="row"><button id="zen" class="alt">🍃 Zen</button><button id="time" class="alt">⏱ Time Attack</button></div>
-<button id="skins" class="vi">🎨 Skins &amp; Missions</button>
+<div class="row"><button id="skins" class="vi">🎨 Shop &amp; Missions</button><button id="citybtn" class="vi">🏙 Sky City<span id="cbadge"></span></button></div>
 </div>
 </div>
 <div class="ov" id="end">
@@ -108,6 +128,7 @@ h1 span{background:linear-gradient(#fff3a0,#ffb400);-webkit-background-clip:text
 <div id="efl"></div>
 <div id="enew">NEW BEST!</div>
 <div class="pill" id="ebest">Best 0</div>
+<div id="ebrick"></div>
 <div id="emis"></div>
 <div class="btns"><button id="retry">↻ Retry</button><button id="tohome" class="alt">Home</button></div>
 </div>
@@ -117,6 +138,14 @@ h1 span{background:linear-gradient(#fff3a0,#ffb400);-webkit-background-clip:text
 <button id="cuse">🪽 Revive</button>
 <div id="cinfo" style="opacity:.8;font-size:.85em"></div>
 <button id="cno">No thanks</button>
+</div>
+<div class="ov" id="city">
+<div class="chead"><h3>🏙 Sky City</h3><span class="pill" id="cbr">🧱 0</span><span class="pill" id="cgm">💎 0</span></div>
+<canvas id="cityc" width="900" height="600"></canvas>
+<div class="cstore"><div class="tx"><span id="crate"></span><div class="bar"><i id="cfill"></i></div></div><button id="ccol">Collect</button></div>
+<div id="clist"></div>
+<button id="cclose" class="alt">Close</button>
+<div id="ctoast"></div>
 </div>
 <div class="ov" id="panel">
 <h3 id="pstars">💎 0</h3>
@@ -151,8 +180,8 @@ const dayLabel=n=>new Date(Math.floor(n/10000),Math.floor(n/100)%100-1,n%100).to
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 // ---------- save ----------
-const DEF={best:zero(),bestLv:zero(),games:0,mute:false,daily:{date:0,best:0},skin:'classic',gems:0,revives:0,owned:['classic'],missions:[],
- st:{floors:0,perfects:0,streak:0,items:0,missions:0}};
+const DEF={best:zero(),bestLv:zero(),games:0,mute:false,daily:{date:0,best:0},skin:'classic',gems:0,revives:0,owned:['classic'],missions:[],bricks:0,city:{lv:{},last:0,pend:0},
+ st:{floors:0,perfects:0,streak:0,items:0,missions:0,bricks:0}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem('sky1'));if(s){
  for(const k in s){const v=s[k];S[k]=v&&typeof v=='object'&&!Array.isArray(v)&&DEF[k]&&!Array.isArray(DEF[k])?Object.assign({},DEF[k],v):v}
@@ -255,23 +284,26 @@ const MPOOL=[
  {id:'daily',d:'Play the Daily Tower',goal:1,ev:'dailyPlay',sum:1},
  {id:'zen40',d:'Stack 40 floors in Zen',goal:40,ev:'lv',mode:'zen'},
  {id:'score150',d:'Score 150 in one run',goal:150,ev:'score'},
- {id:'floors300',d:'Stack 300 floors in total',goal:300,ev:'totalFloors',sum:1}
+ {id:'floors300',d:'Stack 300 floors in total',goal:300,ev:'totalFloors',sum:1},
+ {id:'city1',d:'Upgrade a Sky City building',goal:1,ev:'city',sum:1},
+ {id:'bricks200',d:'Earn 200 🧱 in total',goal:200,ev:'bricks',sum:1}
 ];
 const mdef=id=>MPOOL.find(m=>m.id==id);
 function refill(){S.missions=S.missions.filter(m=>mdef(m.id)&&!m.done);
  while(S.missions.length<3){const have=S.missions.map(m=>m.id),opts=MPOOL.filter(m=>!have.includes(m.id)&&m.id!=S.lastMis);
   S.missions.push({id:opts[Math.floor(Math.random()*opts.length)].id,p:0,done:false})}save()}
-function mprog(ev,val){if(!R||R.idle)return;
- for(const m of S.missions){const d=mdef(m.id);if(!d||m.done||d.ev!=ev||(d.mode&&d.mode!=R.mode))continue;
+function mprog(ev,val,force){const inRun=R&&!R.idle;if(!inRun&&!force)return;
+ for(const m of S.missions){const d=mdef(m.id);if(!d||m.done||d.ev!=ev||(d.mode&&(!inRun||d.mode!=R.mode)))continue;
   m.p=d.sum?m.p+val:Math.max(m.p,val);
-  if(m.p>=d.goal){m.p=d.goal;m.done=true;S.lastMis=m.id;S.st.missions++;S.gems+=MISSION_GEMS;R.done.push(`${d.d} · +${MISSION_GEMS} 💎`);
-   if(!R.over){SFX.mission();pop(`✅ MISSION · +${MISSION_GEMS} 💎`,'#ffd23f',28)}}}}
+  if(m.p>=d.goal){m.p=d.goal;m.done=true;S.lastMis=m.id;S.st.missions++;S.gems+=MISSION_GEMS;const msg=`${d.d} · +${MISSION_GEMS} 💎`;
+   if(inRun){R.done.push(msg);if(!R.over){SFX.mission();pop(`✅ MISSION · +${MISSION_GEMS} 💎`,'#ffd23f',28)}}
+   else{SFX.mission();ctoast('✅ '+msg)}}}}
 
 // ---------- run state ----------
 let R=null;
 const STARS=Array.from({length:80},()=>({x:Math.random()*W,y:Math.random()*HH,r:rn(.6,1.8),p:rn(0,6)}));
 function mk(mode){const day=today();return{mode,stack:[{x:0,z:0,w:B,d:B,y:-900,hh:900,hue:BASE_HUE,base:true}],cur:null,deb:[],part:[],rings:[],txt:[],scn:[],scnT:1.5,
- lv:0,vl:0,score:0,streak:0,perfects:0,items:0,passed:false,zi:0,done:[],time:60,day,rng:mode=='daily'?mulberry(day):Math.random,
+ lv:0,vl:0,score:0,shieldAt:[],obs:0,streak:0,perfects:0,items:0,passed:false,zi:0,done:[],time:60,day,rng:mode=='daily'?mulberry(day):Math.random,
  fx:{slow:0,mag:0,shield:0,dbl:0},camY:0,Z:1,cy:HH*.46,over:false,overT:0,nextItem:4,lastItem:null,shake:0,t:0,idle:true}}
 const topS=()=>R.stack[R.stack.length-1];
 const hueAt=l=>(BASE_HUE+l*8)%360;
@@ -289,9 +321,13 @@ function spawn(){const t=topS(),axis=R.lv%2?'z':'x',fromHi=R.lv%4>=2;
 function bestText(m){return m=='daily'?(S.daily.date==today()?S.daily.best:0):S.best[m]}
 function home(){R=mk('pw');hide();refill();$('#home').style.display='flex';
  $('#bpw').textContent='⚡ Best '+S.best.pw;$('#bcl').textContent='🏛 Best '+S.best.cl;$('#bdy').textContent='📅 Today '+bestText('daily');
- $('#skins').textContent=`🎨 Skins, Missions & Store`;$('#bcoin').textContent=`💎 ${S.gems}`}
+ accrue();const cn=Math.floor(S.city.pend);$('#cbadge').textContent=cn>=1?`💎 ${cn}`:'';$('#cbadge').className=cn>=1?'badge':'';
+ $('#bcoin').textContent=`💎 ${S.gems}`;$('#bbrick').textContent=`🧱 ${S.bricks}`;save()}
 function hide(){for(const e of document.querySelectorAll('.ov'))e.style.display='none';$('#hud').style.display='none';$('#fin').style.display='none'}
-function start(mode){au();SFX.ui();hide();R=mk(mode);R.idle=false;spawn();$('#hud').style.display='flex';$('#fin').style.display=mode=='zen'?'block':'none';hud();
+function start(mode){au();SFX.ui();hide();R=mk(mode);R.idle=false;
+ if(mode=='pw'){const w=cl('wind'),t=cl('watch'),o=cl('obs');if(w)R.fx.slow=w*2;if(t)R.fx.shield=1;R.shieldAt=t>=3?[30,60]:t>=2?[30]:[];R.obs=o;
+  if(w||t||o)pop('🏙 CITY BOOSTS','#9fd8ff',30)}
+ spawn();$('#hud').style.display='flex';$('#fin').style.display=mode=='zen'?'block':'none';hud();
  window.Playtest?.progress(0,`run start · ${MODES[mode].n}`)}
 
 function hud(){$('#sc').textContent=R.score;$('#fl').textContent=R.lv+(R.lv==1?' floor':' floors');
@@ -309,7 +345,7 @@ function addDeb(s,front,ax,dir){R.deb.push({x:s.x,z:s.z,w:s.w,d:s.d,y:s.y,hh:s.h
 
 function drop(){if(!R||R.over||!R.cur)return;
  const t=topS(),c=R.cur,a=c.axis,sz=a=='x'?'w':'d',delta=c[a]-t[a],size=c[sz],ad=Math.abs(delta);
- const tol=R.fx.mag?Math.max(30,size*.35):5;
+ const tol=R.fx.mag?Math.max(30,size*.35):5+R.obs;
  if(ad>=size&&!(R.fx.mag&&ad<=tol)){miss(delta);return}
  R.shake=0;const perfect=ad<=tol;
  if(perfect){
@@ -329,6 +365,7 @@ function drop(){if(!R||R.over||!R.cur)return;
  R.stack.push(placed);R.lv++;S.st.floors++;
  R.score+=(perfect?2:1)*mult()*(R.fx.dbl?2:1);
  if(R.fx.dbl)R.fx.dbl--;if(R.fx.slow)R.fx.slow--;
+ if(R.shieldAt.includes(R.lv)&&!R.fx.shield){R.fx.shield=1;SFX.shield();pop('🛡️ WATCHTOWER SHIELD','#ffd23f',28)}
  if(c.item)collect(c.item,placed);
  if(!perfect)SFX.place();
  const bl=S.bestLv[R.mode];if(bl>0&&!R.passed&&R.lv>bl){R.passed=true;pop('🚩 NEW HEIGHT!','#7dffb0',36);SFX.height()}
@@ -371,6 +408,7 @@ function declineContinue(){if(!R.asking)return;R.asking=false;clearInterval(cont
 function finish(title){if(!R||R.over||R.idle)return;
  if(R.cur){addDeb(R.cur,true,R.cur.axis,R.cur.dir);R.cur=null}
  R.over=true;R.overT=0;S.games++;const m=R.mode;
+ R.bricks=Math.floor((R.lv+R.perfects)*(m=='zen'?.5:1));S.bricks+=R.bricks;S.st.bricks+=R.bricks;mprog('bricks',R.bricks);
  if(m=='daily')mprog('dailyPlay',1);
  const nb=R.score>S.best[m];if(nb)S.best[m]=R.score;if(R.lv>S.bestLv[m])S.bestLv[m]=R.lv;
  let dnb=false;if(m=='daily'){if(S.daily.date!=R.day)S.daily={date:R.day,best:0};dnb=R.score>S.daily.best;if(dnb)S.daily.best=R.score}
@@ -381,6 +419,7 @@ function finish(title){if(!R||R.over||R.idle)return;
   $('#efl').textContent=`${R.lv} floors · ${MODES[m].n}${m=='daily'?' · '+dayLabel(R.day):''}`;
   $('#enew').style.display=(m=='daily'?dnb:nb)&&R.score>0?'block':'none';
   $('#ebest').textContent=m=='daily'?`Today's best ${S.daily.best} · All-time ${S.best.daily}`:'Best '+S.best[m];
+  $('#ebrick').textContent=`+${R.bricks} 🧱 for Sky City`;
   $('#emis').innerHTML=R.done.map(d=>`<div>${'✅ '+d}</div>`).join('');
   $('#end').style.display='flex'},R.overDelay??1300)}
 
@@ -408,7 +447,7 @@ function drawPanel(){$('#pstars').textContent=`💎 ${S.gems}`;
    +`<div class="note">Missions also pay ${MISSION_GEMS} 💎 each.</div>`;
   $('#buyrv').onclick=()=>{if(buyRevive()){SFX.item();drawPanel()}};
   for(const bt of pb.querySelectorAll('.pack button'))bt.onclick=()=>{buyPack(+bt.dataset.i);SFX.mission();drawPanel()}}
- else{const st=S.st,rows=[['Games played',S.games],['Floors stacked',st.floors],['Perfect drops',st.perfects],['Longest streak',st.streak],['Items grabbed',st.items],['Missions done',st.missions]]
+ else{const st=S.st,rows=[['Games played',S.games],['Floors stacked',st.floors],['Perfect drops',st.perfects],['Longest streak',st.streak],['Items grabbed',st.items],['Missions done',st.missions],['Bricks earned',st.bricks],['City buildings',`${CITY.filter(b=>cl(b.id)).length} / ${CITY.length}`]]
    .concat(MKEYS.map(k=>[`${MODES[k].i} Best ${MODES[k].n}`,`${S.best[k]} <small style="opacity:.6">(${S.bestLv[k]} fl)</small>`]));
   pb.innerHTML='<div class="stats">'+rows.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')+'</div>'}}
 function preview(c,id){const g=c.getContext('2d'),oc=ctx,ov={...V};ctx=g;SKIN_OVR=id;
@@ -416,15 +455,81 @@ function preview(c,id){const g=c.getContext('2d'),oc=ctx,ov={...V};ctx=g;SKIN_OV
  for(let i=0;i<3;i++)slab({x:i*6-6,z:i*-4,w:B-i*10,d:B-i*6,y:i*H,hh:H,hue:hueAt(i*3)});
  ctx=oc;SKIN_OVR=null;Object.assign(V,ov)}
 
+// ---------- sky city ----------
+const CITY=[
+ {id:'cot',n:'Cottages',e:'🏠',hue:18,max:5,cost:[30,80,160,300,500],gem:1},
+ {id:'cafe',n:'Café',e:'☕',hue:338,max:5,cost:[40,100,200,350,550],gem:1},
+ {id:'mkt',n:'Market',e:'🛒',hue:44,max:5,cost:[50,120,240,400,600],gem:1},
+ {id:'wind',n:'Windmill',e:'🌬️',hue:180,max:3,cost:[60,200,450]},
+ {id:'watch',n:'Watchtower',e:'🛡️',hue:262,max:3,cost:[80,250,500]},
+ {id:'obs',n:'Observatory',e:'🔭',hue:215,max:3,cost:[100,300,600]}
+];
+const CAP_H=8;
+const cl=id=>S.city.lv[id]||0;
+const cityRate=()=>CITY.filter(b=>b.gem).reduce((a,b)=>a+cl(b.id)*.5,0);
+function cityEff(b,l){switch(b.id){
+ case'wind':return`Start with ⏳ Slow for ${l*2} floors`;
+ case'watch':return`Start with 🛡️ Shield${l>=2?`, free Shield at floor 30${l>=3?' and 60':''}`:''}`;
+ case'obs':return`Perfect window +${l}px`;
+ default:return`${l*.5} 💎 per hour`}}
+function accrue(){const now=Date.now(),r=cityRate();if(!r||!S.city.last){S.city.last=now;return}
+ S.city.pend=Math.min(r*CAP_H,S.city.pend+r*Math.max(0,(now-S.city.last)/3.6e6));S.city.last=now}
+let CP=[],cflash={},cuiT=0,ctT=null;
+function ctoast(m){const e=$('#ctoast');e.textContent=m;e.style.display='block';e.style.animation='none';void e.offsetWidth;e.style.animation='';clearTimeout(ctT);ctT=setTimeout(()=>e.style.display='none',2200)}
+function openCity(){SFX.ui();accrue();$('#city').style.display='flex';drawCityUI()}
+function collectCity(){accrue();const n=Math.floor(S.city.pend);if(n<1)return;S.gems+=n;S.city.pend-=n;save();SFX.item();vib([10,20,10]);
+ for(let i=0;i<24;i++){const a=rn(0,6.28),v=rn(40,160);CP.push({x:225,y:120,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,t:0,l:rn(.6,1),c:i%2?'#8fe8ff':'#fff'})}
+ ctoast(`+${n} 💎 collected`);drawCityUI()}
+function upgradeCity(id){const b=CITY.find(x=>x.id==id),l=cl(id);if(!b||l>=b.max)return;const c=b.cost[l];if(S.bricks<c)return;
+ accrue();S.bricks-=c;S.city.lv[id]=l+1;if(!S.city.last)S.city.last=Date.now();save();SFX.mission();vib(20);cflash[id]=0;
+ ctoast(l?`${b.e} ${b.n} upgraded to Lv ${l+1}`:`${b.e} ${b.n} built!`);mprog('city',1,true);drawCityUI()}
+function drawCityUI(full=true){accrue();const r=cityRate(),cap=r*CAP_H,n=Math.floor(S.city.pend);
+ $('#cbr').textContent=`🧱 ${S.bricks}`;$('#cgm').textContent=`💎 ${S.gems}`;
+ $('#crate').textContent=r?`${r} 💎/hour · ${n} / ${cap} stored`:'Build Cottages, Café or Market to earn 💎';
+ $('#cfill').style.width=cap?`${100*S.city.pend/cap}%`:'0';
+ const cb=$('#ccol');cb.disabled=n<1;cb.textContent=n>=1?`Collect 💎 ${n}`:'Collect';
+ if(!full)return;
+ $('#clist').innerHTML=CITY.map(b=>{const l=cl(b.id),mx=l>=b.max,c=b.cost[l];
+  return`<div class="cc"><div class="ic">${b.e}</div><div class="tx"><b>${b.n}</b> <span class="lv">${'●'.repeat(l)}${'○'.repeat(b.max-l)}</span><small>${l?cityEff(b,l):'Not built yet'}</small>${mx?'':`<small>Next: ${cityEff(b,l+1)}</small>`}</div>`
+   +`<button data-id="${b.id}" ${mx||S.bricks<c?'disabled':''}>${mx?'MAX':`${l?'⬆':'Build'} 🧱 ${c}`}</button></div>`}).join('')
+  +'<div class="note">Runs earn 🧱 (floors + perfects). Boosts apply in Power-ups.<br>💎 storage fills for up to 8 hours.</div>';
+ for(const bt of document.querySelectorAll('#clist button'))bt.onclick=()=>upgradeCity(bt.dataset.id)}
+const CCL=Array.from({length:5},(_,i)=>({x:i*110,y:rn(20,260),s:rn(.6,1.2)}));
+function drawCity(dt){const c=$('#cityc'),g=c.getContext('2d'),oc=ctx,ov={...V};ctx=g;SKIN_OVR='classic';
+ const t=performance.now()/1000;g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,450,300);
+ g.fillStyle='rgba(255,255,255,.22)';for(const k of CCL){k.x+=dt*8*k.s;if(k.x>520)k.x=-80;g.beginPath();g.ellipse(k.x,k.y,60*k.s,13*k.s,0,0,6.28);g.ellipse(k.x+35*k.s,k.y-7*k.s,38*k.s,11*k.s,0,0,6.28);g.fill()}
+ Object.assign(V,{ox:191,oy:150+Math.sin(t*.8)*4,Z:.6,camY:0});
+ const X0=-40,X1=400,Z0=-40,Z1=270,YT=0,YB=-26,cx=(X0+X1)/2,cz=(Z0+Z1)/2,ap=P(cx,-190,cz);
+ poly([P(X0,YB,Z1),P(X1,YB,Z1),ap],'#6b4a2e');poly([P(X1,YB,Z1),P(X1,YB,Z0),ap],'#54391f');
+ poly([P(X1,YT,Z0),P(X1,YT,Z1),P(X1,YB,Z1),P(X1,YB,Z0)],'#8a6440');poly([P(X0,YT,Z1),P(X1,YT,Z1),P(X1,YB,Z1),P(X0,YB,Z1)],'#a27a50');
+ poly([P(X0,YT,Z0),P(X1,YT,Z0),P(X1,YT,Z1),P(X0,YT,Z1)],'#73c76a');
+ g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1.2;line([P(X0,YT,Z1),P(X1,YT,Z1),P(X1,YT,Z0)]);
+ const pend=S.city.pend,plots=CITY.map((b,i)=>({b,x:(i%3)*130,z:Math.floor(i/3)*130})).sort((a,b)=>(a.x+a.z)-(b.x+b.z));
+ g.textAlign='center';g.textBaseline='middle';
+ for(const {b,x,z} of plots){const l=cl(b.id);
+  if(!l){g.setLineDash([5,5]);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.5;const q=[P(x,0,z),P(x+100,0,z),P(x+100,0,z+100),P(x,0,z+100)];g.beginPath();g.moveTo(...q[0]);for(const p of q)g.lineTo(...p);g.closePath();g.stroke();g.setLineDash([]);
+   const[ex,ey]=P(x+50,6,z+50);g.globalAlpha=.4;g.font='20px system-ui,sans-serif';g.fillText(b.e,ex,ey);g.globalAlpha=1;continue}
+  for(let k=0;k<l;k++)slab({x:x+12,z:z+12,w:76,d:76,y:k*H,hh:H,hue:(b.hue+k*7)%360,land:0});
+  slab({x:x+24,z:z+24,w:52,d:52,y:l*H,hh:10,hue:(b.hue+40)%360,land:0});
+  const[ex,ey]=P(x+50,l*H+40+Math.sin(t*2+x)*3,z+50);g.font='22px system-ui,sans-serif';g.fillText(b.e,ex,ey);
+  if(b.gem&&pend>=1){const[bx,by]=P(x+50,l*H+72+Math.sin(t*3+z)*4,z+50);g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(bx,by,9,0,6.28);g.fill();g.font='12px system-ui,sans-serif';g.fillText('💎',bx,by+1)}
+  if(cflash[b.id]!=null){const f=cflash[b.id]+=dt,e=f*60,al=1-f/.6;if(al<=0)delete cflash[b.id];else{g.strokeStyle=`rgba(255,240,150,${al})`;g.lineWidth=3*al+1;
+   const q=[P(x-e,0,z-e),P(x+100+e,0,z-e),P(x+100+e,0,z+100+e),P(x-e,0,z+100+e)];g.beginPath();g.moveTo(...q[0]);for(const p of q)g.lineTo(...p);g.closePath();g.stroke()}}}
+ for(const p of CP){p.t+=dt;p.vy+=300*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=Math.max(0,1-p.t/p.l);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,3,0,6.28);g.fill()}g.globalAlpha=1;CP=CP.filter(p=>p.t<p.l);
+ ctx=oc;SKIN_OVR=null;Object.assign(V,ov);
+ cuiT+=dt;if(cuiT>1){cuiT=0;drawCityUI(false)}}
+
 // ---------- input ----------
 const vis=id=>$(id).style.display=='flex';
 cv.addEventListener('pointerdown',e=>{e.preventDefault();au();drop()});
-addEventListener('keydown',e=>{if(e.code=='Escape'&&vis('#panel')){$('#panel').style.display='none';home();return}
+addEventListener('keydown',e=>{if(e.code=='Escape'&&(vis('#panel')||vis('#city'))){$('#panel').style.display='none';$('#city').style.display='none';home();return}
+ if(vis('#city'))return;
  if(e.code!='Space'&&e.code!='Enter')return;e.preventDefault();if(vis('#panel'))return;if(vis('#cont')){useContinue();return}
  if(vis('#end'))start(R.mode);else if(vis('#home'))start('pw');else drop()});
 $('#play').onclick=()=>start('pw');$('#classic').onclick=()=>start('cl');$('#daily').onclick=()=>start('daily');
 $('#zen').onclick=()=>start('zen');$('#time').onclick=()=>start('time');
-$('#skins').onclick=()=>openPanel('mis');$('#pclose').onclick=()=>{SFX.ui();$('#panel').style.display='none';home()};
+$('#skins').onclick=()=>openPanel('mis');$('#citybtn').onclick=openCity;$('#cclose').onclick=()=>{SFX.ui();$('#city').style.display='none';home()};
+$('#ccol').onclick=collectCity;$('#pclose').onclick=()=>{SFX.ui();$('#panel').style.display='none';home()};
 for(const b of document.querySelectorAll('.ptabs button'))b.onclick=()=>{SFX.ui();tab=b.dataset.t;pend=null;drawPanel()};
 $('#cuse').onclick=e=>{e.stopPropagation();useContinue()};$('#cno').onclick=e=>{e.stopPropagation();declineContinue()};
 $('#fin').onclick=e=>{e.stopPropagation();SFX.ui();finish('Zen complete')};
@@ -531,6 +636,6 @@ function render(){ctx.setTransform(sc,0,0,sc,0,0);
   ctx.strokeText(x.s,W/2,y);ctx.fillStyle=x.col;ctx.fillText(x.s,W/2,y)});ctx.globalAlpha=1}
 
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(R){update(dt);render()}requestAnimationFrame(loop)}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(vis('#city'))drawCity(dt);else if(R){update(dt);render()}requestAnimationFrame(loop)}
 home();requestAnimationFrame(loop);
 </script></body></html>
