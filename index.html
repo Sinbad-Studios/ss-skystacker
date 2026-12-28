@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Sky Stacker</title>
 <script src="https://play.sinbadstudios.com/playtest/shim.js" data-game="skystacker"></script>
 <script src="https://play.sinbadstudios.com/brand/splash.js"></script>
-<meta name="claude:search" content="Sky Stacker is a portrait one-tap arcade stacking game. A slab slides back and forth over an isometric tower; tap to drop it and any overhang is sliced off and falls away, so the tower gets narrower. Perfect drops score double and build streaks that multiply points and grow the slab back. The sky changes as you climb: clouds, sunset, night, outer space and aurora, with birds, balloons, planes and satellites drifting past. Modes: Power-ups (Slow, Expand, Magnet, Shield and Double items), Classic, Daily Tower (the same seeded tower for everyone each day), Zen (no game over) and Time Attack (60 seconds). Missions earn stars that unlock slab skins: Candy, Wood, Neon, Glass and Gold. Synthesized sound effects.">
+<meta name="claude:search" content="Sky Stacker is a portrait one-tap arcade stacking game. A slab slides back and forth over an isometric tower; tap to drop it and any overhang is sliced off and falls away, so the tower gets narrower. Perfect drops score double and build streaks that multiply points and grow the slab back. The sky changes as you climb: clouds, sunset, night, outer space and aurora, with birds, balloons, planes and satellites drifting past. Modes: Power-ups (Slow, Expand, Magnet, Shield and Double items), Classic, Daily Tower (the same seeded tower for everyone each day), Zen (no game over) and Time Attack (60 seconds). Missions pay gems, and a demo store sells gem packs; gems buy slab skins (Candy, Wood, Neon, Glass, Gold) and Revives that continue a run once. Synthesized sound effects.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,7 @@ button:active{transform:translateY(.22em);box-shadow:0 .06em 0 #b34a0c,0 .2em .5
 button.alt{background:linear-gradient(#8fd8ff,#3c8df0);box-shadow:0 .28em 0 #1f4f9a,0 .5em 1em rgba(0,0,0,.35),inset 0 .12em 0 rgba(255,255,255,.45)}
 button.vi{background:linear-gradient(#d2a8ff,#8150f0);box-shadow:0 .28em 0 #4b2a9e,0 .5em 1em rgba(0,0,0,.35),inset 0 .12em 0 rgba(255,255,255,.45)}
 #home{background:linear-gradient(rgba(20,10,60,.55),rgba(20,10,60,0) 45%,rgba(20,10,60,.6));justify-content:flex-start;gap:.5em}
-h1{margin:.1em 0 0;font-size:3em;line-height:.95;text-align:center;text-shadow:0 .08em 0 rgba(30,10,80,.35),0 .2em .6em rgba(0,0,0,.35)}
+h1{margin:1.2em 0 0;font-size:3em;line-height:.95;text-align:center;text-shadow:0 .08em 0 rgba(30,10,80,.35),0 .2em .6em rgba(0,0,0,.35)}
 h1 span{background:linear-gradient(#fff3a0,#ffb400);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 .08em 0 rgba(120,60,0,.5))}
 .pill{background:rgba(22,12,52,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:2em;padding:.25em .85em;font-weight:700;white-space:nowrap;box-shadow:inset 0 0 0 .08em rgba(255,255,255,.16),0 .2em .7em rgba(0,0,0,.25)}
 .pill.warn{background:rgba(200,30,50,.7)}
@@ -40,16 +40,30 @@ h1 span{background:linear-gradient(#fff3a0,#ffb400);-webkit-background-clip:text
 #end h2{margin:0;font-size:2.2em;text-shadow:0 .1em .4em rgba(0,0,0,.5)}
 #escore{font-size:4.5em;font-weight:700;line-height:1}
 #enew{display:none;color:#4a2a00;background:linear-gradient(#ffe066,#ffb400);border-radius:1em;padding:.2em .8em;font-weight:700;animation:pulse .5s infinite alternate}
+#cont{background:rgba(20,6,50,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);justify-content:center;gap:.8em;text-align:center;z-index:4}
+#cont h2{margin:0;font-size:2.4em}
+#cring{font-size:3em;font-weight:700;width:2em;height:2em;line-height:2em;border-radius:50%;background:conic-gradient(#ffd23f var(--p,100%),rgba(255,255,255,.15) 0)}
+#cring span{display:block;margin:.12em;border-radius:50%;background:#2a1a5a;line-height:1.76em}
+#cuse{font-size:1.4em;background:linear-gradient(#6ff0a4,#18b866);box-shadow:0 .28em 0 #0d7a42,0 .6em 1.2em rgba(0,0,0,.35),inset 0 .12em 0 rgba(255,255,255,.5)}
+#cno{background:none;box-shadow:none;opacity:.8;font-size:.9em}
+.shop{display:flex;align-items:center;gap:.8em;background:rgba(255,255,255,.08);border-radius:.9em;padding:.8em;box-shadow:inset 0 0 0 .08em rgba(255,255,255,.12)}
+.shop .ic{font-size:2.4em}
+.shop .tx{flex:1}
+.shop small{display:block;opacity:.75;font-size:.75em}
+.shop button{font-size:.85em;padding:.4em .8em}
+.shop button:disabled{filter:grayscale(1);opacity:.5}
+.demo{font-size:.75em;text-align:center;background:rgba(255,210,63,.14);border-radius:.8em;padding:.4em .7em;margin-bottom:.6em;box-shadow:inset 0 0 0 .08em rgba(255,210,63,.4)}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin-top:.6em}
+.pack{position:relative;background:rgba(255,255,255,.08);border-radius:.9em;padding:.7em .4em .6em;display:flex;flex-direction:column;align-items:center;gap:.3em;box-shadow:inset 0 0 0 .08em rgba(255,255,255,.12)}
+.pack .gm{font-size:1.3em;font-weight:700}
+.pack .tag{position:absolute;top:-.55em;font-size:.65em;background:linear-gradient(#ff8a3d,#e8361c);border-radius:1em;padding:.1em .6em}
+.pack button{font-size:.85em;padding:.35em .9em}
+.sk.pend{box-shadow:inset 0 0 0 .15em #ffd23f}
 #emis{display:flex;flex-direction:column;gap:.3em;font-size:.85em}
 #emis div{background:rgba(255,210,63,.18);border-radius:.8em;padding:.25em .8em;box-shadow:inset 0 0 0 .08em rgba(255,210,63,.5)}
 #end .btns{display:flex;gap:.7em;margin-top:.6em}
 #mute{position:absolute;right:.6em;top:.6em;padding:.2em .5em;z-index:5}
 #fin{position:absolute;left:.6em;top:.6em;padding:.2em .6em;z-index:5;display:none;font-size:.85em}
-.brand{display:flex;flex-direction:column;align-items:center;margin-top:.4em}
-.brand img{width:4.6em;height:4.6em;filter:drop-shadow(0 .2em .5em rgba(0,0,0,.45))}
-.brand small{font-size:.7em;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:-.1em}
-.ecredit{display:flex;align-items:center;gap:.4em;margin-top:.8em;font-size:.75em;opacity:.8}
-.ecredit img{width:2em;height:2em}
 #panel{background:rgba(18,10,46,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);justify-content:flex-start;gap:.7em;padding-top:3.2em;z-index:6}
 #panel h3{margin:0;font-size:1.6em}
 .ptabs{display:flex;gap:.4em}
@@ -74,9 +88,8 @@ h1 span{background:linear-gradient(#fff3a0,#ffb400);-webkit-background-clip:text
 <canvas id="cv"></canvas>
 <div id="hud"><div id="sc">0</div><div id="fl"></div><div id="fx"></div></div>
 <div class="ov" id="home">
-<div class="brand"><img src="https://play.sinbadstudios.com/brand/sinbad-logo.webp" alt="Sinbad Studios"><small>Sinbad Studios presents</small></div>
 <h1>Sky<br><span>Stacker</span></h1>
-<div class="bests"><div class="pill" id="bpw"></div><div class="pill" id="bcl"></div><div class="pill" id="bdy"></div></div>
+<div class="bests"><div class="pill" id="bpw"></div><div class="pill" id="bcl"></div><div class="pill" id="bdy"></div><div class="pill" id="bcoin"></div></div>
 <div id="modes">
 <div id="legend">
 <div><b>⏳</b>Slow slider</div><div><b>↔️</b>Expand slab</div>
@@ -97,11 +110,17 @@ h1 span{background:linear-gradient(#fff3a0,#ffb400);-webkit-background-clip:text
 <div class="pill" id="ebest">Best 0</div>
 <div id="emis"></div>
 <div class="btns"><button id="retry">↻ Retry</button><button id="tohome" class="alt">Home</button></div>
-<div class="ecredit"><img src="https://play.sinbadstudios.com/brand/sinbad-logo.webp" alt="">A Sinbad Studios game</div>
+</div>
+<div class="ov" id="cont">
+<h2>Continue?</h2>
+<div id="cring"><span id="cnum">5</span></div>
+<button id="cuse">🪽 Revive</button>
+<div id="cinfo" style="opacity:.8;font-size:.85em"></div>
+<button id="cno">No thanks</button>
 </div>
 <div class="ov" id="panel">
-<h3 id="pstars">★ 0</h3>
-<div class="ptabs"><button data-t="mis">Missions</button><button data-t="skin">Skins</button><button data-t="stats">Stats</button></div>
+<h3 id="pstars">💎 0</h3>
+<div class="ptabs"><button data-t="mis">Missions</button><button data-t="skin">Skins</button><button data-t="store">Store</button><button data-t="stats">Stats</button></div>
 <div id="pbody"></div>
 <button id="pclose" class="alt">Close</button>
 </div>
@@ -132,12 +151,15 @@ const dayLabel=n=>new Date(Math.floor(n/10000),Math.floor(n/100)%100-1,n%100).to
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 // ---------- save ----------
-const DEF={best:zero(),bestLv:zero(),games:0,mute:false,daily:{date:0,best:0},skin:'classic',stars:0,missions:[],
- st:{floors:0,perfects:0,streak:0,items:0}};
+const DEF={best:zero(),bestLv:zero(),games:0,mute:false,daily:{date:0,best:0},skin:'classic',gems:0,revives:0,owned:['classic'],missions:[],
+ st:{floors:0,perfects:0,streak:0,items:0,missions:0}};
 let S=JSON.parse(JSON.stringify(DEF));
 try{const s=JSON.parse(localStorage.getItem('sky1'));if(s){
  for(const k in s){const v=s[k];S[k]=v&&typeof v=='object'&&!Array.isArray(v)&&DEF[k]&&!Array.isArray(DEF[k])?Object.assign({},DEF[k],v):v}
- if(!s.bestLv&&s.best)S.bestLv.cl=s.best.cl||0}}catch(e){}
+ if(!s.bestLv&&s.best)S.bestLv.cl=s.best.cl||0;
+ if(s.stars!=null&&!s.owned){S.owned=['classic',...[['candy',2],['wood',4],['neon',6],['glass',9],['gold',12]].filter(([,c])=>s.stars>=c).map(([k])=>k)];S.st.missions=s.stars}
+ delete S.stars;delete S.coins}}catch(e){}
+if(!S.owned.includes(S.skin))S.skin='classic';
 const save=()=>{try{localStorage.setItem('sky1',JSON.stringify(S))}catch(e){}};
 
 // ---------- audio ----------
@@ -189,13 +211,13 @@ function skyAt(l){const i=zoneAt(l),z=ZONES[i],n=ZONES[i+1];let t=0;if(n){const 
 // ---------- skins ----------
 const SKINS=[
  {id:'classic',n:'Classic',cost:0},
- {id:'candy',n:'Candy',cost:2},
- {id:'wood',n:'Wood',cost:4},
- {id:'neon',n:'Neon',cost:6},
- {id:'glass',n:'Glass',cost:9},
- {id:'gold',n:'Gold',cost:12}
+ {id:'candy',n:'Candy',cost:40},
+ {id:'wood',n:'Wood',cost:60},
+ {id:'neon',n:'Neon',cost:90},
+ {id:'glass',n:'Glass',cost:120},
+ {id:'gold',n:'Gold',cost:200}
 ];
-const owned=id=>S.stars>=(SKINS.find(s=>s.id==id)||{cost:99}).cost;
+const owned=id=>S.owned.includes(id);
 let SKIN_OVR=null;
 function skinCols(id,h,L){
  const hs=(hh,s,a,b,c,al)=>[a,b,c].map(l=>al?`hsla(${hh},${s}%,${l+L}%,${al})`:`hsl(${hh},${s}%,${Math.min(96,l+L)}%)`);
@@ -208,6 +230,15 @@ function skinCols(id,h,L){
   case'gold':{const g=40+(h%12);return{f:hs(g,85,34,47,62),edge:'#fff3b0',lw:1.4}}
   default:return{f:[`hsl(${h},68%,${42+L}%)`,`hsl(${h},68%,${52+L}%)`,`hsl(${h},72%,${64+L}%)`],edge:'rgba(255,255,255,.35)',lw:1.2};
  }}
+
+// ---------- store ----------
+const REVIVE_COST=10,MISSION_GEMS=5;
+const PACKS=[{g:25,p:'$0.99'},{g:80,p:'$2.99',tag:'Popular'},{g:150,p:'$4.99'},{g:350,p:'$9.99',tag:'Best value'}];
+function spend(n){if(S.gems<n)return false;S.gems-=n;save();return true}
+function buyRevive(){if(!spend(REVIVE_COST))return false;S.revives++;save();return true}
+function buySkin(id){const k=SKINS.find(s=>s.id==id);if(!k||owned(id)||!spend(k.cost))return false;S.owned.push(id);S.skin=id;save();return true}
+// Demo store: no payment system is connected, a purchase just grants the gems.
+function buyPack(i){S.gems+=PACKS[i].g;save()}
 
 // ---------- missions ----------
 const MPOOL=[
@@ -233,9 +264,8 @@ function refill(){S.missions=S.missions.filter(m=>mdef(m.id)&&!m.done);
 function mprog(ev,val){if(!R||R.idle)return;
  for(const m of S.missions){const d=mdef(m.id);if(!d||m.done||d.ev!=ev||(d.mode&&d.mode!=R.mode))continue;
   m.p=d.sum?m.p+val:Math.max(m.p,val);
-  if(m.p>=d.goal){m.p=d.goal;m.done=true;S.lastMis=m.id;const before=S.stars;S.stars++;R.done.push(d.d);
-   const sk=SKINS.find(s=>s.cost>before&&s.cost<=S.stars);if(sk)R.done.push(`🎨 New skin unlocked: ${sk.n}`);
-   if(!R.over){SFX.mission();pop('★ MISSION DONE','#ffd23f',30)}}}}
+  if(m.p>=d.goal){m.p=d.goal;m.done=true;S.lastMis=m.id;S.st.missions++;S.gems+=MISSION_GEMS;R.done.push(`${d.d} · +${MISSION_GEMS} 💎`);
+   if(!R.over){SFX.mission();pop(`✅ MISSION · +${MISSION_GEMS} 💎`,'#ffd23f',28)}}}}
 
 // ---------- run state ----------
 let R=null;
@@ -259,7 +289,7 @@ function spawn(){const t=topS(),axis=R.lv%2?'z':'x',fromHi=R.lv%4>=2;
 function bestText(m){return m=='daily'?(S.daily.date==today()?S.daily.best:0):S.best[m]}
 function home(){R=mk('pw');hide();refill();$('#home').style.display='flex';
  $('#bpw').textContent='⚡ Best '+S.best.pw;$('#bcl').textContent='🏛 Best '+S.best.cl;$('#bdy').textContent='📅 Today '+bestText('daily');
- $('#skins').textContent=`🎨 Skins & Missions  ★ ${S.stars}`}
+ $('#skins').textContent=`🎨 Skins, Missions & Store`;$('#bcoin').textContent=`💎 ${S.gems}`}
 function hide(){for(const e of document.querySelectorAll('.ov'))e.style.display='none';$('#hud').style.display='none';$('#fin').style.display='none'}
 function start(mode){au();SFX.ui();hide();R=mk(mode);R.idle=false;spawn();$('#hud').style.display='flex';$('#fin').style.display=mode=='zen'?'block':'none';hud();
  window.Playtest?.progress(0,`run start · ${MODES[mode].n}`)}
@@ -323,7 +353,20 @@ function miss(delta){const c=R.cur;addDeb(c,delta>0,c.axis,Math.sign(delta));R.c
  if(R.mode=='zen'){const t=topS(),cx=t.x+t.w/2,cz=t.z+t.d/2,ns={x:cx-B/2,z:cz-B/2,w:B,d:B,y:t.y+t.hh,hh:H,hue:hueAt(R.lv),land:.4};
   R.stack.push(ns);R.rings.push({x:ns.x,z:ns.z,w:B,d:B,y:ns.y+H,t:0});SFX.reset();vib(30);pop('🍃 FRESH START','#a8ffd8',32);R.shake=5;respawn(450);hud();return}
  if(R.mode=='time'){R.time-=5;SFX.miss();vib(40);pop('−5 SECONDS','#ff8a8a',36);R.shake=7;hud();if(R.time<=0){R.time=0;finish("Time's up!")}else respawn(300);return}
- R.shake=10;SFX.miss();vib([60,40,120]);finish('Game Over')}
+ R.shake=10;SFX.miss();vib([60,40,120]);
+ if(!R.revived&&(S.revives>0||S.gems>=REVIVE_COST))offerContinue();else finish('Game Over')}
+
+let contT=0,contTimer=null;
+function offerContinue(){R.asking=true;contT=5;$('#hud').style.display='none';
+ const own=S.revives>0;$('#cuse').textContent=own?'🪽 Use Revive':`🪽 Revive · ${REVIVE_COST} 💎`;
+ $('#cinfo').textContent=own?`You have ${S.revives} · once per run`:`You have ${S.gems} 💎 · once per run`;
+ const tick=()=>{$('#cnum').textContent=Math.ceil(contT);$('#cring').style.setProperty('--p',`${contT/5*100}%`)};tick();
+ setTimeout(()=>{if(R.asking)$('#cont').style.display='flex'},500);
+ clearInterval(contTimer);contTimer=setInterval(()=>{if(!R.asking){clearInterval(contTimer);return}if($('#cont').style.display!='flex')return;contT-=.1;tick();if(contT<=0)declineContinue()},100)}
+function useContinue(){if(!R.asking)return;if(S.revives<1&&!buyRevive())return;
+ S.revives--;save();R.asking=false;R.revived=true;clearInterval(contTimer);$('#cont').style.display='none';$('#hud').style.display='flex';
+ SFX.item();vib([20,30,20]);pop('🪽 REVIVED!','#8fffd0',40);respawn(250);hud()}
+function declineContinue(){if(!R.asking)return;R.asking=false;clearInterval(contTimer);$('#cont').style.display='none';SFX.ui();R.overDelay=200;finish('Game Over')}
 
 function finish(title){if(!R||R.over||R.idle)return;
  if(R.cur){addDeb(R.cur,true,R.cur.axis,R.cur.dir);R.cur=null}
@@ -338,21 +381,34 @@ function finish(title){if(!R||R.over||R.idle)return;
   $('#efl').textContent=`${R.lv} floors · ${MODES[m].n}${m=='daily'?' · '+dayLabel(R.day):''}`;
   $('#enew').style.display=(m=='daily'?dnb:nb)&&R.score>0?'block':'none';
   $('#ebest').textContent=m=='daily'?`Today's best ${S.daily.best} · All-time ${S.best.daily}`:'Best '+S.best[m];
-  $('#emis').innerHTML=R.done.map(d=>`<div>${d.startsWith('🎨')?d:'★ '+d}</div>`).join('');
-  $('#end').style.display='flex'},1300)}
+  $('#emis').innerHTML=R.done.map(d=>`<div>${'✅ '+d}</div>`).join('');
+  $('#end').style.display='flex'},R.overDelay??1300)}
 
 // ---------- panel ----------
 let tab='mis';
-function openPanel(t){SFX.ui();tab=t||tab;$('#panel').style.display='flex';drawPanel()}
-function drawPanel(){$('#pstars').textContent=`★ ${S.stars}`;
+function openPanel(t){SFX.ui();tab=t||tab;pend=null;$('#panel').style.display='flex';drawPanel()}
+let pend=null;
+function drawPanel(){$('#pstars').textContent=`💎 ${S.gems}`;
  for(const b of document.querySelectorAll('.ptabs button'))b.classList.toggle('on',b.dataset.t==tab);
  const pb=$('#pbody');
- if(tab=='mis'){const next=SKINS.find(s=>s.cost>S.stars);
-  pb.innerHTML=S.missions.map(m=>{const d=mdef(m.id);return`<div class="mc ${m.done?'done':''}"><div class="t"><span>${d.d}</span><span>${m.done?'★':`${m.p}/${d.goal}`}</span></div><div class="bar"><i style="width:${100*m.p/d.goal}%"></i></div></div>`}).join('')
-   +`<div class="note">Each mission earns ★. ${next?`Next skin, ${next.n}, at ★ ${next.cost}.`:'Every skin unlocked!'}<br>Finished missions are replaced when you return home.</div>`}
- else if(tab=='skin'){pb.innerHTML='<div class="skins">'+SKINS.map(s=>{const o=owned(s.id);return`<div class="sk ${S.skin==s.id?'on':''} ${o?'':'lock'}" data-s="${s.id}"><canvas width="150" height="130"></canvas><b>${s.n}</b><small>${S.skin==s.id?'Equipped':o?'Tap to equip':'🔒 ★ '+s.cost}</small></div>`}).join('')+'</div>';
-  for(const el of pb.querySelectorAll('.sk')){preview(el.querySelector('canvas'),el.dataset.s);el.onclick=()=>{if(!owned(el.dataset.s))return;S.skin=el.dataset.s;save();SFX.item();drawPanel()}}}
- else{const st=S.st,rows=[['Games played',S.games],['Floors stacked',st.floors],['Perfect drops',st.perfects],['Longest streak',st.streak],['Items grabbed',st.items],['Missions done',S.stars]]
+ if(tab=='mis'){
+  pb.innerHTML=S.missions.map(m=>{const d=mdef(m.id);return`<div class="mc ${m.done?'done':''}"><div class="t"><span>${d.d}</span><span>${m.done?'✅':`${m.p}/${d.goal}`}</span></div><div class="bar"><i style="width:${100*m.p/d.goal}%"></i></div></div>`}).join('')
+   +`<div class="note">Each mission earns ${MISSION_GEMS} 💎.<br>Finished missions are replaced when you return home.</div>`}
+ else if(tab=='skin'){pb.innerHTML='<div class="skins">'+SKINS.map(s=>{const o=owned(s.id),pd=pend==s.id;
+   return`<div class="sk ${S.skin==s.id?'on':''} ${o?'':'lock'} ${pd?'pend':''}" data-s="${s.id}"><canvas width="150" height="130"></canvas><b>${s.n}</b><small>${S.skin==s.id?'Equipped':o?'Tap to equip':pd?`Tap again to buy · ${s.cost} 💎`:`💎 ${s.cost}`}</small></div>`}).join('')+'</div>';
+  for(const el of pb.querySelectorAll('.sk')){const id=el.dataset.s;preview(el.querySelector('canvas'),id);
+   el.onclick=()=>{if(owned(id)){S.skin=id;pend=null;save();SFX.item();drawPanel();return}
+    const k=SKINS.find(s=>s.id==id);if(S.gems<k.cost){pend=null;tab='store';SFX.ui();drawPanel();return}
+    if(pend!=id){pend=id;SFX.ui();drawPanel();return}
+    pend=null;if(buySkin(id)){SFX.mission();drawPanel()}}}}
+ else if(tab=='store'){
+  pb.innerHTML=`<div class="demo">Demo store: prices are placeholders and no payment is taken.</div>`
+   +`<div class="shop"><div class="ic">🪽</div><div class="tx"><b>Revive</b> · you have ${S.revives}<small>Keep going after a miss. Once per run, in Power-ups, Classic and Daily.</small></div><button id="buyrv" ${S.gems>=REVIVE_COST?'':'disabled'}>${REVIVE_COST} 💎</button></div>`
+   +`<div class="packs">${PACKS.map((k,i)=>`<div class="pack">${k.tag?`<span class="tag">${k.tag}</span>`:''}<div style="font-size:1.8em">💎</div><div class="gm">${k.g}</div><button data-i="${i}">${k.p}</button></div>`).join('')}</div>`
+   +`<div class="note">Missions also pay ${MISSION_GEMS} 💎 each.</div>`;
+  $('#buyrv').onclick=()=>{if(buyRevive()){SFX.item();drawPanel()}};
+  for(const bt of pb.querySelectorAll('.pack button'))bt.onclick=()=>{buyPack(+bt.dataset.i);SFX.mission();drawPanel()}}
+ else{const st=S.st,rows=[['Games played',S.games],['Floors stacked',st.floors],['Perfect drops',st.perfects],['Longest streak',st.streak],['Items grabbed',st.items],['Missions done',st.missions]]
    .concat(MKEYS.map(k=>[`${MODES[k].i} Best ${MODES[k].n}`,`${S.best[k]} <small style="opacity:.6">(${S.bestLv[k]} fl)</small>`]));
   pb.innerHTML='<div class="stats">'+rows.map(([a,b])=>`<span>${a}</span><b>${b}</b>`).join('')+'</div>'}}
 function preview(c,id){const g=c.getContext('2d'),oc=ctx,ov={...V};ctx=g;SKIN_OVR=id;
@@ -364,12 +420,13 @@ function preview(c,id){const g=c.getContext('2d'),oc=ctx,ov={...V};ctx=g;SKIN_OV
 const vis=id=>$(id).style.display=='flex';
 cv.addEventListener('pointerdown',e=>{e.preventDefault();au();drop()});
 addEventListener('keydown',e=>{if(e.code=='Escape'&&vis('#panel')){$('#panel').style.display='none';home();return}
- if(e.code!='Space'&&e.code!='Enter')return;e.preventDefault();if(vis('#panel'))return;
+ if(e.code!='Space'&&e.code!='Enter')return;e.preventDefault();if(vis('#panel'))return;if(vis('#cont')){useContinue();return}
  if(vis('#end'))start(R.mode);else if(vis('#home'))start('pw');else drop()});
 $('#play').onclick=()=>start('pw');$('#classic').onclick=()=>start('cl');$('#daily').onclick=()=>start('daily');
 $('#zen').onclick=()=>start('zen');$('#time').onclick=()=>start('time');
 $('#skins').onclick=()=>openPanel('mis');$('#pclose').onclick=()=>{SFX.ui();$('#panel').style.display='none';home()};
-for(const b of document.querySelectorAll('.ptabs button'))b.onclick=()=>{SFX.ui();tab=b.dataset.t;drawPanel()};
+for(const b of document.querySelectorAll('.ptabs button'))b.onclick=()=>{SFX.ui();tab=b.dataset.t;pend=null;drawPanel()};
+$('#cuse').onclick=e=>{e.stopPropagation();useContinue()};$('#cno').onclick=e=>{e.stopPropagation();declineContinue()};
 $('#fin').onclick=e=>{e.stopPropagation();SFX.ui();finish('Zen complete')};
 $('#retry').onclick=()=>start(R.mode);$('#tohome').onclick=()=>{SFX.ui();home()};
 const mb=$('#mute');const setM=()=>mb.textContent=S.mute?'🔇':'🔊';setM();
